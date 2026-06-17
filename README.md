@@ -6,9 +6,9 @@ https://fullstackopen.com/es/
 
 ### Part 0: Fundamentals of web applications
 
-- [0.4: New note diagram](./part0/0.4-new-note-diagram.md) 
-- [0.5: Single page app diagram](./part0/0.5-single-page-app-diagram.md) 
-- [0.6: New note in single page app diagram](./part0/0.6-new-note-spa-diagram.md)
+- [0.4: New note diagram](./part0/0_4_new_note_diagram.md) 
+- [0.5: Single page app diagram](./part0/0_5_one_page_app_diagram.md) 
+- [0.6: New note in single page app diagram](./part0/0_6_one_page_new_note_diagram.md)
 
 ### Part 1: Introduction to React
 ### Part 2: Communicating with the server
