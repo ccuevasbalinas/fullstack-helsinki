@@ -1,8 +1,8 @@
 import { useState } from 'react'
 
-const Statistic = (props) => {
+const Statistic = ({name, value}) => {
   return (
-    <p>{props.type} {props.value}</p>
+    <p>{name} {value}</p>
   )
 }
 
@@ -21,20 +21,39 @@ const App = () => {
   const [neutral, setNeutral] = useState(0)
   const [bad, setBad] = useState(0)
 
+  const all = good + neutral + bad
+  const avg = all === 0 ? 0 : (good - bad) / all
+  const pos = all === 0 ? 0 : (good / all) * 100
+
   const good_text = "good"
   const neutral_text = "neutral"
   const bad_text = "bad"
 
+  const handleGoodClick = () => {
+    setGood(good+1)
+  }
+
+  const handleNeutralClick = () => {
+    setNeutral(neutral+1)
+  }
+
+  const handleBadClick = () => {
+    setBad(bad+1)
+  }
+
   return (
     <div>
       <Header title={"give feedback"} />
-      <Button handleClick={() => setGood(good+1)} text={good_text} />
-      <Button handleClick={() => setNeutral(neutral+1)} text={neutral_text} />
-      <Button handleClick={() => setBad(bad+1)} text={bad_text} />
+      <Button handleClick={handleGoodClick} text={good_text} />
+      <Button handleClick={handleNeutralClick} text={neutral_text} />
+      <Button handleClick={handleBadClick} text={bad_text} />
       <Header title={"statistics"} />
-      <Statistic type={good_text} value={good}/>
-      <Statistic type={neutral_text} value={neutral}/>
-      <Statistic type={bad_text} value={bad}/>
+      <Statistic name={good_text} value={good}/>
+      <Statistic name={neutral_text} value={neutral}/>
+      <Statistic name={bad_text} value={bad}/>
+      <Statistic name={"all"} value={all}/>
+      <Statistic name={"average"} value={avg}/>
+      <Statistic name={"positive"} value={pos + "%"}/>
     </div>
   )
 }
