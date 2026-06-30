@@ -1,8 +1,30 @@
 import { useState } from 'react'
 
-const Statistic = ({name, value}) => {
+const Statistic = ({good,neutral,bad}) => {
+  
+  const all = good + neutral + bad
+
+  if (all === 0)
+    return <p>Noo feedback given</p>
+  
+  const avg = (good - bad) / all
+  const pos = (good / all) * 100
+
   return (
-    <p>{name} {value}</p>
+    <div>
+      <StatisticLine text={"good"} value={good}/>
+      <StatisticLine text={"neutral"} value={neutral}/>
+      <StatisticLine text={"bad"} value={bad}/>
+      <StatisticLine text={"all"} value={all}/>
+      <StatisticLine text={"average"} value={avg}/>
+      <StatisticLine text={"positive"} value={pos + "%"}/>
+    </div>
+  )
+}
+
+const StatisticLine = ({text, value}) => {
+  return (
+    <p>{text} {value}</p>
   )
 }
 
@@ -21,46 +43,14 @@ const App = () => {
   const [neutral, setNeutral] = useState(0)
   const [bad, setBad] = useState(0)
 
-  const all = good + neutral + bad
-  const avg = all === 0 ? 0 : (good - bad) / all
-  const pos = all === 0 ? 0 : (good / all) * 100
-
-  const good_text = "good"
-  const neutral_text = "neutral"
-  const bad_text = "bad"
-
-  const handleGoodClick = () => {
-    setGood(good+1)
-  }
-
-  const handleNeutralClick = () => {
-    setNeutral(neutral+1)
-  }
-
-  const handleBadClick = () => {
-    setBad(bad+1)
-  }
-
   return (
     <div>
       <Header title={"give feedback"} />
-      <Button handleClick={handleGoodClick} text={good_text} />
-      <Button handleClick={handleNeutralClick} text={neutral_text} />
-      <Button handleClick={handleBadClick} text={bad_text} />
+      <Button handleClick={() => setGood(good+1)} text={"good"} />
+      <Button handleClick={() => setNeutral(neutral+1)} text={"neutral"} />
+      <Button handleClick={() => setBad(bad+1)} text={"bad"} />
       <Header title={"statistics"} />
-
-      { all === 0 ? (
-        <p>Noo feedback given</p>
-      ): (
-        <div>
-          <Statistic name={good_text} value={good}/>
-          <Statistic name={neutral_text} value={neutral}/>
-          <Statistic name={bad_text} value={bad}/>
-          <Statistic name={"all"} value={all}/>
-          <Statistic name={"average"} value={avg}/>
-          <Statistic name={"positive"} value={pos + "%"}/>
-        </div>
-      )}
+      <Statistic good={good} neutral={neutral} bad={bad}/>
     </div>
   )
 }
