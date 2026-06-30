@@ -7,24 +7,29 @@ const Statistic = ({good,neutral,bad}) => {
   if (all === 0)
     return <p>Noo feedback given</p>
   
-  const avg = (good - bad) / all
-  const pos = (good / all) * 100
+  const avg = ((good - bad) / all)
+  const pos = ((good / all) * 100)
 
   return (
-    <div>
-      <StatisticLine text={"good"} value={good}/>
-      <StatisticLine text={"neutral"} value={neutral}/>
-      <StatisticLine text={"bad"} value={bad}/>
-      <StatisticLine text={"all"} value={all}/>
-      <StatisticLine text={"average"} value={avg}/>
-      <StatisticLine text={"positive"} value={pos + "%"}/>
-    </div>
+    <table>
+      <tbody>
+        <StatisticLine text={"good"} value={good}/>
+        <StatisticLine text={"neutral"} value={neutral}/>
+        <StatisticLine text={"bad"} value={bad}/>
+        <StatisticLine text={"all"} value={all}/>
+        <StatisticLine text={"average"} value={avg}/>
+        <StatisticLine text={"positive"} value={pos + "%"}/>
+      </tbody>
+    </table>
   )
 }
 
 const StatisticLine = ({text, value}) => {
   return (
-    <p>{text} {value}</p>
+    <tr>
+      <td>{text}</td>
+      <td>{value}</td>
+    </tr>
   )
 }
 
