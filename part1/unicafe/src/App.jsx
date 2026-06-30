@@ -48,12 +48,19 @@ const App = () => {
       <Button handleClick={handleNeutralClick} text={neutral_text} />
       <Button handleClick={handleBadClick} text={bad_text} />
       <Header title={"statistics"} />
-      <Statistic name={good_text} value={good}/>
-      <Statistic name={neutral_text} value={neutral}/>
-      <Statistic name={bad_text} value={bad}/>
-      <Statistic name={"all"} value={all}/>
-      <Statistic name={"average"} value={avg}/>
-      <Statistic name={"positive"} value={pos + "%"}/>
+
+      { all === 0 ? (
+        <p>Noo feedback given</p>
+      ): (
+        <div>
+          <Statistic name={good_text} value={good}/>
+          <Statistic name={neutral_text} value={neutral}/>
+          <Statistic name={bad_text} value={bad}/>
+          <Statistic name={"all"} value={all}/>
+          <Statistic name={"average"} value={avg}/>
+          <Statistic name={"positive"} value={pos + "%"}/>
+        </div>
+      )}
     </div>
   )
 }
