@@ -11,6 +11,11 @@ https://fullstackopen.com/es/
 - [0.6: New note in single page app diagram](./part0/0_6_one_page_new_note_diagram.md)
 
 ### Part 1: Introduction to React
+
+- [1.1-1.5](./part1/courseinfo) 
+- [1.6-1.11](./part1/unicafe) 
+- [1.12-1.14](./part1/anecdotes) 
+
 ### Part 2: Communicating with the server
 ### Part 3: Programming a server with NodeJS and Express
 ### Part 4: Testing Express servers, user administration
