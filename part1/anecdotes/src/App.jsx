@@ -6,6 +6,10 @@ const Button = (props) => (
   </button>
 )
 
+const Header = (props) => {
+  return <h1>{props.title}</h1>
+}
+
 const App = () => {
   const anecdotes = [
     'If it hurts, do it more often.',
@@ -22,6 +26,8 @@ const App = () => {
 
   const [votes, setVotes] = useState(Array(anecdotes.length).fill(0))
 
+  const [best, setBest] = useState(0)
+
   const randomInt = (min, max) => {
     return Math.floor(Math.random() * (max - min + 1)) + min
   }
@@ -29,15 +35,31 @@ const App = () => {
   const vote = (index) => {
     const copy = [...votes]
     copy[index] += 1
+
+    let max = copy[0]
+    let bestIndex = 0
+
+    for(let i=1; i<copy.length; i++){
+      if(copy[i] > max){
+        max = copy[i]
+        bestIndex = i
+      }
+    }
+
     setVotes(copy)
+    setBest(bestIndex)
   }
 
   return (
     <div>
+      <Header title={"Anecdote of the day"} />
       <p>{anecdotes[selected]}</p>
-      <Button handleClick={() => vote(selected)} text={"vote"} />
-      <Button handleClick={() => setSelected(randomInt(0, 7))} text={"next anecdote"} />
       <p>has {votes[selected]} votes</p>
+      <Button handleClick={() => vote(selected)} text={"vote"} />
+      <Button handleClick={() => setSelected(randomInt(0, anecdotes.length - 1))} text={"next anecdote"} />
+      <Header title={"Anecdote with most votes"} />
+      <p>{anecdotes[best]}</p>
+      <p>has {votes[best]} votes</p>
     </div>
   )
 }
